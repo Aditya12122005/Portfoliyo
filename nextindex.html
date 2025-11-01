@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aditya Parmar – macOS Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bottom-icons">
+      <div class="icon" onclick="openWindow('about')">
+        <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" />
+        <div class="icon-label">About Me</div>
+      </div>
+      <div class="icon" onclick="openWindow('resume')">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" />
+        <div class="icon-label">My Resume</div>
+      </div>
+      <div class="icon" onclick="openWindow('projects')">
+        <img
+          src="https://i.pinimg.com/originals/b9/fc/ef/b9fcefaebd2bf1a930ea40568e58146e.jpg"
+        />
+        <div class="icon-label">Projects</div>
+      </div>
+      <div class="icon" onclick="openWindow('contact')">
+        <img src="https://cdn-icons-png.flaticon.com/512/542/542689.png" />
+        <div class="icon-label">Contact</div>
+      </div>
+      <div class="icon" onclick="openExternalLinkWindow('linkedin-ext')">
+        <img
+          src="https://cdn-icons-png.freepik.com/256/725/725337.png?semt=ais_white_label"
+        />
+        <div class="icon-label">LinkedIn</div>
+      </div>
+      <div class="icon" onclick="openExternalLinkWindow('github-ext')">
+        <img
+          src="https://cdn-icons-png.freepik.com/256/3291/3291667.png?semt=ais_white_label"
+        />
+        <div class="icon-label">GitHub</div>
+      </div>
+    </div>
+
+    <div class="window" id="about">
+      <div class="window-header">
+        <div class="mac-buttons">
+          <div class="mac-btn close" onclick="closeWindow('about')"></div>
+          <div class="mac-btn minimize"></div>
+          <div class="mac-btn maximize"></div>
+        </div>
+        <div class="window-title">About Me</div>
+      </div>
+      <div class="window-content">
+        <h2>Hi, I'm Aditya 👋</h2>
+        <p>
+          I'm a Java and web developer passionate about building creative and
+          efficient web applications.
+        </p>
+      </div>
+    </div>
+
+    <div class="window" id="resume">
+      <div class="window-header">
+        <div class="mac-buttons">
+          <div class="mac-btn close" onclick="closeWindow('resume')"></div>
+          <div class="mac-btn minimize"></div>
+          <div class="mac-btn maximize"></div>
+        </div>
+        <div class="window-title">My Resume</div>
+      </div>
+      <div class="window-content">
+        <h2>My Resume</h2>
+        <p>
+          Download or view my latest resume.
+          <br /><br />
+          <a href="./New folder/CV Resume.pdf" class="btn">Download Resume</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="window" id="projects">
+      <div class="window-header">
+        <div class="mac-buttons">
+          <div class="mac-btn close" onclick="closeWindow('projects')"></div>
+          <div class="mac-btn minimize"></div>
+          <div class="mac-btn maximize"></div>
+        </div>
+        <div class="window-title">Projects</div>
+      </div>
+      <div class="window-content">
+        <h2>My Projects</h2>
+        <ul>
+          <li>
+            <iframe
+              src="./browser.html"
+              style="
+                width: 90%;
+                height: 70vh;
+                border: 2px solid #ccc;
+                border-radius: 12px;
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+                display: block;
+                margin: 40px auto;
+                background-color: white;
+              "
+            >
+            </iframe>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="window" id="contact">
+      <div class="window-header">
+        <div class="mac-buttons">
+          <div class="mac-btn close" onclick="closeWindow('contact')"></div>
+          <div class="mac-btn minimize"></div>
+          <div class="mac-btn maximize"></div>
+        </div>
+        <div class="window-title">Contact Me</div>
+      </div>
+      <div class="window-content">
+        <h2>Let's Connect 📬</h2>
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea rows="3" placeholder="Your Message"></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="window external-link-window" id="linkedin-ext">
+      <div class="window-header">
+        <div class="mac-buttons">
+          <div
+            class="mac-btn close"
+            onclick="closeExternalLinkWindow('linkedin-ext')"
+          ></div>
+        </div>
+        <div class="window-title">LinkedIn - External Link</div>
+      </div>
+      <div class="window-content ext-content">
+        <img
+          src="https://cdn-icons-png.freepik.com/256/725/725337.png?semt=ais_white_label"
+          class="ext-icon"
+        />
+        <h3>Open LinkedIn Profile?</h3>
+        <p>
+          This will open **Aditya Parmar's LinkedIn profile** in a new browser
+          tab.
+        </p>
+        <div class="ext-actions">
+          <button
+            onclick="closeExternalLinkWindow('linkedin-ext')"
+            class="btn-cancel"
+          >
+            Cancel
+          </button>
+          <a
+            href="https://www.linkedin.com/in/aditya-parmar-8b9ab22a9/"
+            target="_blank"
+            class="btn-confirm"
+            >Open Link</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="window external-link-window" id="github-ext">
+      <div class="window-header">
+        <div class="mac-buttons">
+          <div
+            class="mac-btn close"
+            onclick="closeExternalLinkWindow('github-ext')"
+          ></div>
+        </div>
+        <div class="window-title">GitHub - External Link</div>
+      </div>
+      <div class="window-content ext-content">
+        <img
+          src="https://cdn-icons-png.freepik.com/256/3291/3291667.png?semt=ais_white_label"
+          class="ext-icon"
+        />
+        <h3>Open GitHub Profile?</h3>
+        <p>
+          This will open **Aditya Parmar's GitHub profile** in a new browser
+          tab.
+        </p>
+        <div class="ext-actions">
+          <button
+            onclick="closeExternalLinkWindow('github-ext')"
+            class="btn-cancel"
+          >
+            Cancel
+          </button>
+          <a
+            href="https://github.com/Aditya12122005"
+            target="_blank"
+            class="btn-confirm"
+            >Open Link</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

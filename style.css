@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=80")
+    no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  overflow: hidden;
+}
+.bottom-icons {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 18px 28px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.bottom-icons .icon img {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.bottom-icons .icon:hover img {
+  transform: scale(1.2);
+}
+
+.bottom-icons .icon-label {
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 6px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+/* Windows */
+.window {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 450px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  display: none;
+  flex-direction: column;
+  animation: popup 0.3s ease;
+  z-index: 20; /* Ensure windows are above the icons */
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.window.show {
+  display: flex;
+}
+
+.window-header {
+  background: rgba(240, 240, 240, 0.7);
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: move;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.mac-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.mac-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.close {
+  background: #ff5f56;
+}
+.minimize {
+  background: #ffbd2e;
+}
+.maximize {
+  background: #27c93f;
+}
+
+/* Hide minimize/maximize buttons on external link windows */
+.external-link-window .minimize,
+.external-link-window .maximize {
+  display: none;
+}
+
+.window-title {
+  flex-grow: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.window-content {
+  padding: 20px;
+  color: #333;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+.btn {
+  background: #007aff;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #005bbb;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  border: 1px solid #ccc;
+  padding: 8px;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.contact-form button {
+  background: #007aff;
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #005bbb;
+}
+
+/* NEW: Mac OS Configuration Card Styling */
+.external-link-window {
+  width: 350px; /* Smaller, card-like width */
+  min-height: 200px;
+  text-align: center;
+  /* Prevent dragging for this card type to feel more like a system alert/config */
+  cursor: default;
+}
+
+.external-link-window .window-header {
+  cursor: default; /* Remove move cursor */
+}
+
+.ext-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 20px;
+}
+
+.ext-content h3 {
+  font-size: 18px;
+  margin-top: 5px;
+}
+
+.ext-content p {
+  font-size: 14px;
+  color: #555;
+}
+
+.ext-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.ext-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.btn-cancel {
+  background: #e0e0e0;
+  color: #333;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-cancel:hover {
+  background: #c0c0c0;
+}
+
+.btn-confirm {
+  /* Reusing .btn styles for consistency */
+  background: #007aff;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-confirm:hover {
+  background: #005bbb;
+}
